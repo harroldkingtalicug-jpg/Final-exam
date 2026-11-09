@@ -47,14 +47,14 @@
   <!-- ===== Sidebar ===== -->
   <nav aria-label="Main menu">
     <ul>
-      <li><a href="dashboard.html">Dashboard</a></li>
-      <li><a href="schedule.html" aria-current="page">Class Schedule</a></li>
-      <li><a href="grades.html">Grades</a></li>
-      <li><a href="fees.html">Fees</a></li>
-      <li><a href="prospectus.html">Prospectus</a></li>
-      <li><a href="announcements.html">Announcements</a></li>
-      <li><a href="mail.html">UP Mail</a></li>
-      <li><a href="student-info.html">Student Information</a></li>
+      <li><a href="Dashboard.html">Dashboard</a></li>
+      <li><a href="ClassSchedule.html" aria-current="page">Class Schedule</a></li>
+      <li><a href="Grades.html">Grades</a></li>
+      <li><a href="Fees.html">Fees</a></li>
+      <li><a href="Prospectus.html">Prospectus</a></li>
+      <li><a href="Announcements.html">Announcements</a></li>
+      <li><a href="Mail.html">UP Mail</a></li>
+      <li><a href="Student-info.html">Student Information</a></li>
       <li>
         <details>
           <summary>More</summary>
@@ -240,16 +240,7 @@ gridEl.addEventListener('mousemove', e => {
 });
 gridEl.addEventListener('mouseleave', () => tip.style.opacity = 0);
 
-/* ---------- Export CSV ---------- */
-document.getElementById('exportBtn').addEventListener('click', () => {
-  const rows = [['Course', 'Day', 'Start', 'End', 'Room', 'Type'],
-    ...S.map(([d, t, r, s, e, ty]) => [t, DAYS[d], fmt(s), fmt(e), r, cap(ty)])];
-  const csv = rows.map(r => r.map(c => `"${c}"`).join(',')).join('\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-  a.download = 'class-schedule.csv';
-  a.click();
-});
+
 </script>
 </body>
 </html>
