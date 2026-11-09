@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UP Mail · Kaplag</title>
+  <link rel="stylesheet" href="css/Dashboard.css">
+  <link rel="stylesheet" href="css/up-mail.css">
+</head>
+<body>
+
+  <!-- Hidden checkbox that opens/closes the sidebar (used by the hamburger label) -->
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+
+  <!-- ===== Top bar ===== -->
+  <header>
+    <label for="nav-toggle" class="menu-toggle" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </label>
+
+    <a href="dashboard.html" class="brand">
+      <img class="brand-logo" src="img/Logo.png" alt="UP Mindanao seal">
+      <span class="brand-text">
+        <strong>KAPLAG</strong>
+        <small>UP Mindanao · Student Portal</small>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <button class="icon-btn" type="button" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>
+        </svg>
+        <span class="notif-dot"></span>
+      </button>
+
+      <button class="profile-btn" type="button">
+        <span class="avatar">VK</span>
+        <span class="profile-info">
+          <span class="profile-name">Vanz Kean</span>
+          <span class="profile-id">2026-17196</span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Sidebar ===== -->
+  <nav aria-label="Main menu">
+    <ul>
+      <li><a href="Dashboard.html">Dashboard</a></li>
+      <li><a href="ClassSchedule.html" aria-current="page">Class Schedule</a></li>
+      <li><a href="Grades.html">Grades</a></li>
+      <li><a href="Fees.html">Fees</a></li>
+      <li><a href="Prospectus.html">Prospectus</a></li>
+      <li><a href="Announcements.html">Announcements</a></li>
+      <li><a href="Mail.html">UP Mail</a></li>
+      <li><a href="Student-info.html">Student Information</a></li>
+      <li>
+        <details>
+          <summary>More</summary>
+          <ul>
+            <li><a href="evaluations.html">Evaluations</a></li>
+            <li><a href="privacy.html">UP Privacy Notice</a></li>
+            <li><a href="housing.html">Student Housing</a></li>
+          </ul>
+        </details>
+      </li>
+    </ul>
+    <p><a href="login.html">Log out</a></p>
+  </nav>
+
+  <!-- ===== Main content ===== -->
+  <main>
+
+    <section aria-labelledby="greeting">
+      <h1 id="greeting">UP Mail</h1>
+      <p>Your university email account, activation guide and support</p>
+    </section>
+
+    <!-- Welcome -->
+    <section aria-labelledby="welcome">
+      <h2 id="welcome">Welcome to Google Apps</h2>
+      <p class="welcome-name">Dear Vanz Kean,</p>
+      <p>UP Mail (@up.edu.ph) is an email service available to all currently enrolled UP students and employed faculty and staff, and offices in partnership with Google.</p>
+
+      <div class="account-box">
+        <dl>
+          <dt>Username</dt>
+          <dd class="empty">Not available</dd>
+          <dt>Temporary password</dt>
+          <dd class="empty">Not available</dd>
+          <dt>Google Apps email address</dt>
+          <dd class="empty">Not available</dd>
+        </dl>
+      </div>
+
+      <div class="links-row">
+        <div>
+          <p>To activate your new email, log in to your Gmail account. You will be prompted to change your password upon log-in.</p>
+          <a class="ext" href="http://google.com/a/up.edu.ph" target="_blank" rel="noopener">http://google.com/a/up.edu.ph</a>
+        </div>
+        <div>
+          <p>To know more about UP Mail, visit:</p>
+          <a class="ext" href="https://itdc.up.edu.ph/faqs/the-up-mail" target="_blank" rel="noopener">https://itdc.up.edu.ph/uis/the-up-mail</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secure -->
+    <section aria-labelledby="secure">
+      <h2 id="secure" class="with-badge">Secure your UP Mail account <span class="badge">Required</span></h2>
+      <p>You must enroll your UP Mail account in 2-step verification to fully access your account. Follow the screenshots and instructions in the guide below.</p>
+
+      <div class="steps">
+        <div class="step">
+          <span class="num">3</span>
+          <div>
+            <strong>Start with step 3 in the guide</strong>
+            <p>You MUST follow the screenshots and instructions provided in the 2-step verification guide.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="num">6</span>
+          <div>
+            <strong>Press "ENROLL" in step number 6</strong>
+            <p>Make sure to ENROLL your account in 2-step verification or you will get locked out of your account.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="instructions">
+        <small>2-step verification instructions</small>
+        <a class="ext" href="https://itdc.up.edu.ph/faqs/regain-access-to-up-mail-with-2-step-verification" target="_blank" rel="noopener">https://itdc.up.edu.ph/faqs/regain-access-to-up-mail-with-2-step-verification</a>
+      </div>
+    </section>
+
+    <!-- Help -->
+    <section aria-labelledby="help">
+      <h2 id="help">Need help with UP Mail?</h2>
+
+      <div class="help-grid">
+        <div>
+          <p>For issues regarding your UP Mail, submit a request through the university website and wait for technical support personnel to reach you.</p>
+          <p><a class="ext" href="https://www2.upmin.edu.ph" target="_blank" rel="noopener">www2.upmin.edu.ph</a></p>
+          <div class="crumb">eservices › up mail</div>
+          <p>We are currently receiving voluminous requests from fellow students. It may take a while before we can respond to your request.</p>
+        </div>
+
+        <div class="hours">
+          <small>Office hours</small>
+          <strong>8:00 AM – 5:00 PM</strong>
+          <p>Monday to Friday, except holidays</p>
+          <p class="note">Requests sent outside office hours are queued for service on the next working day.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>Information Technology Office · University of the Philippines Mindanao</p>
+    <p>&copy; 2026 UP Mindanao. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
