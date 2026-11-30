@@ -267,7 +267,7 @@ main > section[aria-labelledby="schedule"] {
 }
 
 
-/* ========== 5. RESPONSIVE ========== */
+/* ========== 5. RESPONSIVITY ========== */
 @media (max-width: 600px) {
   .btn-primary {
     margin-left: 0;
