@@ -1,11 +1,60 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { student } from '../data/student';
 import { schedule } from '../data/sample';
+import { gradeTerms } from '../data/grades';
 import { announcements, getRecentAnnouncements } from '../data/announcements.js';
 import { useTranslation } from '../context/TranslationContext.jsx';
 
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+const FULL_DAY_NAMES = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday' };
+
+// Total units needed to finish the degree. The README flags 144 vs 159 as
+// unresolved, so confirm the correct program total and change it here.
+const TOTAL_DEGREE_UNITS = 144;
+
+// Degree progress and GWA are calculated from the grade data, using the same
+// rule as the Grades page (numeric grades only, weighted by units).
+const isNumericGrade = (grade) => /^\d+(?:\.\d+)?$/.test(grade);
+const gradedCourses = gradeTerms.flatMap((term) => term.courses).filter((course) => isNumericGrade(course.grade));
+const completedUnits = gradedCourses.reduce((sum, course) => sum + course.units, 0);
+const weightedGrades = gradedCourses.reduce((sum, course) => sum + Number(course.grade) * course.units, 0);
+const gwa = completedUnits ? (weightedGrades / completedUnits).toFixed(2) : '—';
+const progressPercent = Math.min(100, Math.round((completedUnits / TOTAL_DEGREE_UNITS) * 100));
+
+// '10:00–11:00' -> { start: 600, end: 660 } (minutes after midnight)
+const parseTimeRange = (range) => {
+  const [start, end] = range.split(/[–-]/).map((part) => {
+    const [hours, minutes] = part.trim().split(':').map(Number);
+    return hours * 60 + minutes;
+  });
+  return { start, end };
+};
+
+// Monday to Friday map to a tab; on weekends nothing is "today", so show Monday.
+const getTodayTab = (date) => DAYS[date.getDay() - 1];
+
 const Dashboard = () => {
   const { translate } = useTranslation();
+  const [now, setNow] = useState(() => new Date());
+  const todayTab = getTodayTab(now);
+  const [selectedDay, setSelectedDay] = useState(() => getTodayTab(new Date()) || 'Mon');
+
+  // Refresh once a minute so "Up next" stays correct while the page is open.
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 60000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const isViewingToday = selectedDay === todayTab;
+  const dayClasses = schedule
+    .filter((item) => item.day === selectedDay)
+    .sort((a, b) => parseTimeRange(a.time).start - parseTimeRange(b.time).start);
+  const minutesNow = now.getHours() * 60 + now.getMinutes();
+  const nextClass = isViewingToday
+    ? dayClasses.find((item) => parseTimeRange(item.time).end > minutesNow)
+    : undefined;
+  const nextClassIsOngoing = nextClass ? parseTimeRange(nextClass.time).start <= minutesNow : false;
   const recentAnnouncements = getRecentAnnouncements(5);
 
   const categoryConfig = {
@@ -54,18 +103,44 @@ const Dashboard = () => {
       </nav>
 
       <section className="portal-card" aria-labelledby="classes-title">
-        <h2 id="classes-title">{translate("Today's classes")}</h2>
+        <h2 id="classes-title">
+          {isViewingToday ? translate("Today's classes") : `${translate('Classes on')} ${FULL_DAY_NAMES[selectedDay]}`}
+        </h2>
         <div className="day-tabs" role="tablist" aria-label={translate('Day of the week')}>
-          {['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((day) => (
-            <button key={day} type="button" role="tab" aria-selected={day === 'Mon'}>{day}</button>
+          {DAYS.map((day) => (
+            <button
+              key={day}
+              id={`day-tab-${day}`}
+              type="button"
+              role="tab"
+              aria-selected={day === selectedDay}
+              aria-controls="classes-panel"
+              onClick={() => setSelectedDay(day)}
+            >
+              {day}
+            </button>
           ))}
         </div>
-        <p className="up-next"><strong>{translate('Up next:')}</strong> MATH 55 · 10:00–11:00 · ACAD 201</p>
-        <ul className="portal-list">
-          {schedule.map((item) => (
-            <li key={item.code}><strong>{item.code}</strong> · {item.name}<br />{item.time} · {item.room}</li>
-          ))}
-        </ul>
+        <div id="classes-panel" role="tabpanel" aria-labelledby={`day-tab-${selectedDay}`}>
+          {isViewingToday && nextClass && (
+            <p className="up-next">
+              <strong>{translate(nextClassIsOngoing ? 'Happening now:' : 'Up next:')}</strong>{' '}
+              {nextClass.code} · {nextClass.time} · {nextClass.room}
+            </p>
+          )}
+          {isViewingToday && dayClasses.length > 0 && !nextClass && (
+            <p className="up-next">{translate('No more classes today.')}</p>
+          )}
+          {dayClasses.length > 0 ? (
+            <ul className="portal-list">
+              {dayClasses.map((item) => (
+                <li key={item.code}><strong>{item.code}</strong> · {item.name}<br />{item.time} · {item.room}</li>
+              ))}
+            </ul>
+          ) : (
+            <p>{translate('No classes scheduled.')}</p>
+          )}
+        </div>
         <Link className="card-link" to="/class-schedule">{translate('View full schedule')}</Link>
       </section>
 
@@ -120,9 +195,21 @@ const Dashboard = () => {
       <section className="portal-card progress-card" aria-labelledby="degree-title">
         <h2 id="degree-title">{translate('Completion of Degree')}</h2>
         <dl className="degree-list">
-          <dt>{translate('Current GWA')}</dt><dd>1.85</dd>
+          <dt>{translate('Current GWA')}</dt><dd>{gwa}</dd>
           <dt>{translate('Units enrolled')}</dt><dd>18</dd>
-          <dt>{translate('Degree progress')}</dt><dd><div className="progress progress-custom"><div className="progress-bar" style={{ width: '60%' }} /></div>87 of 144 units</dd>
+          <dt>{translate('Degree progress')}</dt><dd>
+            <div
+              className="progress progress-custom"
+              role="progressbar"
+              aria-label={translate('Degree progress')}
+              aria-valuenow={progressPercent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
+              <div className="progress-bar" style={{ width: `${progressPercent}%` }} />
+            </div>
+            {completedUnits} of {TOTAL_DEGREE_UNITS} units
+          </dd>
         </dl>
       </section>
     </>
