@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAPLAG | Prospectus</title>
+    <link rel="icon" href="img/Logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="../Css/Dashboard.css">
+    <link rel="stylesheet" href="css/js-enhancements.css">
+</head>
+
+<body>
+
+  <!-- Hidden checkbox that controls the sidebar (CSS only, no JavaScript).
+       It must stay before the header and nav so the CSS can reach them. -->
+  <input type="checkbox" id="nav-toggle" class="nav-toggle"
+         aria-label="Toggle navigation menu" aria-controls="sidebar">
+
+  <!-- ========== TOP BAR: menu toggle, logo, notifications, profile ========== -->
+  <header>
+
+    <!-- Hamburger: clicking this label ticks the hidden checkbox above -->
+    <label for="nav-toggle" class="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <!-- Brand: logo and portal name, links back to the dashboard -->
+    <a href="index.html" class="brand">
+      <img src="img/Logo.png" alt="UP Mindanao logo" class="brand-logo">
+      <span class="brand-text">
+        <strong>KAPLAG</strong>
+        <small>UP Mindanao · Student Portal</small>
+      </span>
+    </a>
+
+    <!-- Right side: notifications and student profile -->
+    <div class="header-actions">
+
+      <button type="button" class="icon-btn" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+        </svg>
+        <span class="notif-dot"></span>
+      </button>
+
+      <button type="button" class="profile-btn">
+        <span class="avatar" aria-hidden="true">VK</span>
+        <span class="profile-info">
+          <span class="profile-name">Vanz Kean</span>
+          <span class="profile-id">2026-17196</span>
+        </span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- ========== SIDEBAR: main navigation ========== -->
+  <nav id="sidebar" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="class-schedule.html">Class Schedule</a></li>
+      <li><a href="grades.html">Grades</a></li>
+      <li><a href="fees.html">Fees</a></li>
+      <li><a href="prospectus.html" aria-current="page">Prospectus</a></li>
+      <li><a href="announcements.html">Announcements</a></li>
+      <li><a href="up-mail.html">UP Mail</a></li>
+      <li><a href="student-information.html">Student Information</a></li>
+
+      <!-- Dropdown for less-used pages -->
+      <li>
+        <details>
+          <summary>More</summary>
+          <ul>
+            <li><a href="evaluations.html">Evaluations</a></li>
+            <li><a href="campus-facility.html">Campus Facility & Safety</a></li>
+            <li><a href="college-facility.html">College Facility & Safety</a></li>
+            <li><a href="student-housing.html">Student Housing</a></li>
+            <li><a href="privacy-notice.html">UP Privacy Notice</a></li>
+          </ul>
+        </details>
+      </li>
+    </ul>
+
+    <p><a href="login.html">Log out</a></p>
+  </nav>
+
+  <!-- ========== MAIN: prospectus content ========== -->
+  <main>
+
+    <!-- Prospectus Title -->
+    <section aria-labelledby="prospectus-title" style="grid-column: 1 / -1;">
+      <h1 id="prospectus-title">Prospectus</h1>
+      <p>Your course checklist for the whole program, term by term.</p>
+    </section>
+
+    <!-- Student Info -->
+    <section aria-labelledby="student-heading" style="grid-column: 1 / -1;">
+      <h2 id="student-heading">Student</h2>
+      <dl>
+        <dt>Student Number</dt><dd>2026-17196</dd>
+        <dt>Name</dt><dd>SAZON, VANZ KEAN TIANSING</dd>
+        <dt>Program</dt><dd>BSCS</dd>
+        <dt>Curriculum</dt><dd>BSCS 2022</dd>
+        <dt>Total Units</dt><dd>159</dd>
+      </dl>
+    </section>
+
+    <!-- Search and Filter Controls -->
+    <section aria-labelledby="filter-heading" style="grid-column: 1 / -1;">
+      <h2 id="filter-heading">Filter Courses</h2>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: end;">
+        <div style="flex: 1; min-width: 200px;">
+          <label for="prospectus-search" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--text);">Search courses</label>
+          <input type="search" id="prospectus-search" placeholder="Search by course code, name, or prerequisite..." style="
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+          ">
+        </div>
+        <div style="min-width: 180px;">
+          <label for="prospectus-filter" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--text);">Filter by status</label>
+          <select id="prospectus-filter" style="
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.95rem;
+            color: var(--text);
+            cursor: pointer;
+          ">
+            <option value="all">All courses</option>
+            <option value="nottaken">Not yet taken</option>
+            <option value="taken">Completed</option>
+          </select>
+        </div>
+      </div>
+      <p style="margin-top: 12px; font-size: 0.8rem; color: var(--muted);">
+        Shortcut: Press <kbd style="padding: 1px 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 3px;">Ctrl</kbd>+<kbd style="padding: 1px 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 3px;">F</kbd> to focus search · <kbd style="padding: 1px 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 3px;">Esc</kbd> to clear
+      </p>
+    </section>
+
+    <!-- FIRST YEAR -->
+    <section class="card card-full" aria-labelledby="y1s1" style="grid-column: 1 / -1;">
+      <h2 id="y1s1">First Year · First Semester</h2>
+      <div class="table-wrapper">
+        <table class="prospectus-table">
+          <caption>Courses for First Year, First Semester</caption>
+          <thead><tr><th scope="col">Course Description</th><th scope="col">Prerequisite</th><th scope="col">Units</th><th scope="col">Grade</th><th scope="col">Removal</th><th scope="col">Year</th><th scope="col">Semester</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">CMSC 10</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 56</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 18</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">RGE 1</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">P.E 1</th><td>None</td><td>2</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">NSTP 1-CWTS DHK</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 3</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="2">Total units</th><td>20</td><td colspan="4"></td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="card card-full" aria-labelledby="y1s2" style="grid-column: 1 / -1;">
+      <h2 id="y1s2">First Year · Second Semester</h2>
+      <div class="table-wrapper">
+        <table class="prospectus-table">
+          <caption>Courses for First Year, Second Semester</caption>
+          <thead><tr><th scope="col">Course Description</th><th scope="col">Prerequisite</th><th scope="col">Units</th><th scope="col">Grade</th><th scope="col">Removal</th><th scope="col">Year</th><th scope="col">Semester</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">NSTP 2-CWTS DHK</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">PE 2 CH</th><td>None</td><td>2</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">STAT 1</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 130</th><td>CMSC 56</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 126</th><td>CMSC 3 and CMSC 18</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 57</th><td>CMSC 56</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">MATH 26</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 28</th><td>CMSC 10 and CMSC 18</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="2">Total units</th><td>23</td><td colspan="4"></td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECOND YEAR -->
+    <section class="card card-full" aria-labelledby="y2s1" style="grid-column: 1 / -1;">
+      <h2 id="y2s1">Second Year · First Semester</h2>
+      <div class="table-wrapper">
+        <table class="prospectus-table">
+          <caption>Courses for Second Year, First Semester</caption>
+          <thead><tr><th scope="col">Course Description</th><th scope="col">Prerequisite</th><th scope="col">Units</th><th scope="col">Grade</th><th scope="col">Removal</th><th scope="col">Year</th><th scope="col">Semester</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">RGE 3</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">PE 2 BT</th><td>None</td><td>2</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">RGE 2</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">MATH 27</th><td>MATH 26</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">AMAT 131</th><td>STAT 1</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 133</th><td>CMSC 18 and CMSC 130</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 122</th><td>CMSC 18 and CMSC 57</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="2">Total units</th><td>20</td><td colspan="4"></td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="card card-full" aria-labelledby="y2s2" style="grid-column: 1 / -1;">
+      <h2 id="y2s2">Second Year · Second Semester</h2>
+      <div class="table-wrapper">
+        <table class="prospectus-table">
+          <caption>Courses for Second Year, Second Semester</caption>
+          <thead><tr><th scope="col">Course Description</th><th scope="col">Prerequisite</th><th scope="col">Units</th><th scope="col">Grade</th><th scope="col">Removal</th><th scope="col">Year</th><th scope="col">Semester</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">PE 2 PG</th><td>None</td><td>2</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">RGE 4</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">MATH 28</th><td>MATH 27</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 124</th><td>CMSC 122</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 125</th><td>CMSC 122 and CMSC 133</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 127</th><td>CMSC 122</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 142</th><td>CMSC 122</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="2">Total units</th><td>20</td><td colspan="4"></td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- THIRD YEAR -->
+    <section class="card card-full" aria-labelledby="y3s1" style="grid-column: 1 / -1;">
+      <h2 id="y3s1">Third Year · First Semester</h2>
+      <div class="table-wrapper">
+        <table class="prospectus-table">
+          <caption>Courses for Third Year, First Semester</caption>
+          <thead><tr><th scope="col">Course Description</th><th scope="col">Prerequisite</th><th scope="col">Units</th><th scope="col">Grade</th><th scope="col">Removal</th><th scope="col">Year</th><th scope="col">Semester</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">CMSC 128</th><td>CMSC 126 and CMSC 127</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 173</th><td>CMSC 142</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 185</th><td>CMSC 127</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 193</th><td>CMSC 126 and CMSC 127</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">RGE 5</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">RGE 6</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="2">Total units</th><td>18</td><td colspan="4"></td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="card card-full" aria-labelledby="y3s2" style="grid-column: 1 / -1;">
+      <h2 id="y3s2">Third Year · Second Semester</h2>
+      <div class="table-wrapper">
+        <table class="prospectus-table">
+          <caption>Courses for Third Year, Second Semester</caption>
+          <thead><tr><th scope="col">Course Description</th><th scope="col">Prerequisite</th><th scope="col">Units</th><th scope="col">Grade</th><th scope="col">Removal</th><th scope="col">Year</th><th scope="col">Semester</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">CMSC 200a</th><td>None</td><td>2</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">RGE 7</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">NSM 192 (MPCS)</th><td>STAT 1 and Junior Standing</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 141</th><td>CMSC 124</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 137</th><td>CMSC 125</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 186</th><td>CMSC 128</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Qualified Elective 1</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="2">Total units</th><td>20</td><td colspan="4"></td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="card card-full" aria-labelledby="y3sum" style="grid-column: 1 / -1;">
+      <h2 id="y3sum">Third Year · Summer</h2>
+      <div class="table-wrapper">
+        <table class="prospectus-table">
+          <caption>Courses for Third Year, Summer</caption>
+          <thead><tr><th scope="col">Course Description</th><th scope="col">Prerequisite</th><th scope="col">Units</th><th scope="col">Grade</th><th scope="col">Removal</th><th scope="col">Year</th><th scope="col">Semester</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">CMSC 198</th><td>COI</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="2">Total units</th><td>3</td><td colspan="4"></td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- FOURTH YEAR -->
+    <section class="card card-full" aria-labelledby="y4s1" style="grid-column: 1 / -1;">
+      <h2 id="y4s1">Fourth Year · First Semester</h2>
+      <div class="table-wrapper">
+        <table class="prospectus-table">
+          <caption>Courses for Fourth Year, First Semester</caption>
+          <thead><tr><th scope="col">Course Description</th><th scope="col">Prerequisite</th><th scope="col">Units</th><th scope="col">Grade</th><th scope="col">Removal</th><th scope="col">Year</th><th scope="col">Semester</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">RGE 8</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">RGE 9</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 200b</th><td>COI</td><td>2</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Free Elective 1</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Qualified Elective 3</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Qualified Elective 2</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 199</th><td>COI</td><td>1</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="2">Total units</th><td>18</td><td colspan="4"></td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="card card-full" aria-labelledby="y4s2" style="grid-column: 1 / -1;">
+      <h2 id="y4s2">Fourth Year · Second Semester</h2>
+      <div class="table-wrapper">
+        <table class="prospectus-table">
+          <caption>Courses for Fourth Year, Second Semester</caption>
+          <thead><tr><th scope="col">Course Description</th><th scope="col">Prerequisite</th><th scope="col">Units</th><th scope="col">Grade</th><th scope="col">Removal</th><th scope="col">Year</th><th scope="col">Semester</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Qualified Elective 4</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Qualified Elective 5</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Free Elective 2</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">CMSC 200c</th><td>COI</td><td>2</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">PI 100</th><td>Junior Standing</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">RGE 10</th><td>None</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="2">Total units</th><td>17</td><td colspan="4"></td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="card card-full" aria-labelledby="legend-heading" style="grid-column: 1 / -1;">
+      <h2 id="legend-heading">Legend</h2>
+      <ul>
+        <li><strong>COI</strong>: Consent of Instructor</li>
+        <li><strong>Removal</strong>: Grade from a removal exam, if any</li>
+        <li><strong>Year / Semester</strong>: When the course was taken</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER: privacy link and copyright ========== -->
+  <footer>
+    <p><a href="privacy-notice.html">Privacy Notice</a> · Data Privacy Act (RA 10173)</p>
+    <p>© 2026 University of the Philippines Mindanao</p>
+  </footer>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script src="js/app.js"></script>
+  <script src="js/prospectus.js"></script>
+
+</body>
+</html>
